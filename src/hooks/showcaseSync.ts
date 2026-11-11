@@ -104,7 +104,38 @@ export const syncProductsFromTabs: CollectionAfterChangeHook<SolutionCategory> =
   const locale = localeOf(req)
   if (context[SYNCING] || !locale) return doc
   await syncCategoryProducts(req, locale, doc)
+  await orderProductsLikeTabs(req, locale, doc)
   return doc
+}
+
+/**
+ * The products of a category follow the order of its tabs (the cards of the
+ * Solution overview, the mega menu): dragging a tab moves its product. Only
+ * the products with a tab are put in order, among the places they hold.
+ */
+async function orderProductsLikeTabs(
+  req: PayloadRequest,
+  locale: 'en' | 'id',
+  doc: SolutionCategory,
+): Promise<void> {
+  const products = await productsOf(req, locale, doc.id)
+  const inTabOrder = (doc.showcase?.tabs ?? [])
+    .map((tab) => products.find((product) => tab.id && product.showcaseTab === tab.id))
+    .filter((product): product is Product => Boolean(product))
+  const places = inTabOrder.map((product) => product._order).sort()
+  for (const [index, product] of inTabOrder.entries()) {
+    if (!places[index] || product._order === places[index]) continue
+    await inner(req, () =>
+      req.payload.update({
+        collection: 'products',
+        id: product.id,
+        data: { _order: places[index] } as Partial<Product>,
+        ...options(req, locale),
+        // As the reorder of the admin does it: a live product stays live.
+        draft: product._status === 'draft',
+      }),
+    )
+  }
 }
 
 /**
