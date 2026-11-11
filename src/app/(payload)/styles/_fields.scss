@@ -625,3 +625,32 @@ input[data-reveal] {
   opacity: 0.5;
   cursor: wait;
 }
+
+.falah-cat-products__add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.falah-cat-products__add-input {
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--falah-ink);
+  font: inherit;
+  font-size: 13px;
+}
+
+.falah-cat-products__cancel {
+  padding: 6px 10px;
+  border: 0;
+  background: none;
+  color: var(--falah-muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}

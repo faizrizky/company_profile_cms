@@ -38,6 +38,11 @@ const TEXT = {
     saved: 'Saved as a draft',
     publishedToast: 'Published',
     failed: 'Could not save',
+    add: 'Add product',
+    addName: 'Product name',
+    addConfirm: 'Add',
+    cancel: 'Cancel',
+    added: 'Product added as a draft',
   },
   id: {
     image: 'Gambar',
@@ -52,6 +57,11 @@ const TEXT = {
     saved: 'Tersimpan sebagai draf',
     publishedToast: 'Terbit',
     failed: 'Gagal menyimpan',
+    add: 'Tambah produk',
+    addName: 'Nama produk',
+    addConfirm: 'Tambah',
+    cancel: 'Batal',
+    added: 'Produk ditambahkan sebagai draf',
   },
 }
 
@@ -96,6 +106,8 @@ export function CategoryProductsField() {
   const api = `${config.serverURL}${config.routes.api}`
   const [loaded, setLoaded] = useState<{ for: string; rows: Row[] } | null>(null)
   const [busy, setBusy] = useState<number | null>(null)
+  const [adding, setAdding] = useState<string | null>(null)
+  const [creating, setCreating] = useState(false)
   const key = categoryId ? `${categoryId}:${locale.code}` : null
   const fetched = key && loaded?.for === key ? loaded.rows : null
 
@@ -156,6 +168,34 @@ export function CategoryProductsField() {
     },
     [api, locale.code, t],
   )
+
+  /** A new product of this category, a draft: it needs an image before it can be published. */
+  const add = async () => {
+    const name = adding?.trim()
+    if (!name || !categoryId) return
+    setCreating(true)
+    try {
+      const query = new URLSearchParams({ depth: '1', locale: locale.code, draft: 'true' })
+      const res = await fetch(`${api}/products?${query}`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: name, category: categoryId, _status: 'draft' }),
+      })
+      const json = await res.json()
+      if (!res.ok) {
+        toast.error(json?.errors?.[0]?.message ?? t.failed)
+        return
+      }
+      setLoaded((prev) => (prev ? { ...prev, rows: [...prev.rows, json.doc as Row] } : prev))
+      setAdding(null)
+      toast.success(t.added)
+    } catch {
+      toast.error(t.failed)
+    } finally {
+      setCreating(false)
+    }
+  }
 
   // Stable identity: the picker reloads its list whenever this changes.
   const filterOptions = useMemo(() => ({ media: { mimeType: { contains: 'image/' } } }), [])
@@ -241,6 +281,45 @@ export function CategoryProductsField() {
           </div>
         )
       })}
+      {categoryId && selfId && (
+        <div className="falah-cat-products__add">
+          {adding === null ? (
+            <button type="button" className="falah-cat-products__publish" onClick={() => setAdding('')}>
+              + {t.add}
+            </button>
+          ) : (
+            <>
+              <input
+                className="falah-cat-products__add-input"
+                autoFocus
+                value={adding}
+                placeholder={t.addName}
+                maxLength={80}
+                disabled={creating}
+                onChange={(e) => setAdding(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault()
+                    void add()
+                  }
+                  if (e.key === 'Escape') setAdding(null)
+                }}
+              />
+              <button
+                type="button"
+                className="falah-cat-products__publish"
+                disabled={creating || !adding.trim()}
+                onClick={() => void add()}
+              >
+                {t.addConfirm}
+              </button>
+              <button type="button" className="falah-cat-products__cancel" onClick={() => setAdding(null)}>
+                {t.cancel}
+              </button>
+            </>
+          )}
+        </div>
+      )}
     </div>
   )
 }
