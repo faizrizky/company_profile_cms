@@ -137,12 +137,30 @@ export function CategoryProductsField() {
       setBusy(id)
       try {
         const query = new URLSearchParams({ depth: '1', locale: locale.code })
-        if (!publish) query.set('draft', 'true')
+        let body: Record<string, unknown> = data
+        if (publish) {
+          // Goes live as its latest draft, both languages: the draft is read whole first.
+          const read = await fetch(`${api}/products/${id}?draft=true&depth=0&locale=all`, {
+            credentials: 'include',
+          })
+          if (!read.ok) {
+            toast.error(t.failed)
+            return
+          }
+          const { id: _id, createdAt, updatedAt, _order, ...latest } = await read.json()
+          void [_id, createdAt, updatedAt, _order]
+          body = { ...latest, ...data, _status: 'published' }
+          query.set('locale', 'all')
+          // Only this one: "Publish changes" of the form publishes the others, a row's Publish doesn't.
+          query.set('only', 'true')
+        } else {
+          query.set('draft', 'true')
+        }
         const res = await fetch(`${api}/products/${id}?${query}`, {
           method: 'PATCH',
           credentials: 'include',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(publish ? { ...data, _status: 'published' } : data),
+          body: JSON.stringify(body),
         })
         const json = await res.json()
         if (!res.ok) {
@@ -154,7 +172,12 @@ export function CategoryProductsField() {
             ? {
                 ...prev,
                 rows: prev.rows.map((row) =>
-                  row.id === id ? { ...row, ...(json.doc as Row) } : row,
+                  row.id === id
+                    ? // locale 'all' answers texts per language: only the status is taken then.
+                      publish
+                      ? { ...row, _status: (json.doc as Row)._status }
+                      : { ...row, ...(json.doc as Row) }
+                    : row,
                 ),
               }
             : prev,
@@ -284,7 +307,11 @@ export function CategoryProductsField() {
       {categoryId && selfId && (
         <div className="falah-cat-products__add">
           {adding === null ? (
-            <button type="button" className="falah-cat-products__publish" onClick={() => setAdding('')}>
+            <button
+              type="button"
+              className="falah-cat-products__publish"
+              onClick={() => setAdding('')}
+            >
               + {t.add}
             </button>
           ) : (
@@ -313,7 +340,11 @@ export function CategoryProductsField() {
               >
                 {t.addConfirm}
               </button>
-              <button type="button" className="falah-cat-products__cancel" onClick={() => setAdding(null)}>
+              <button
+                type="button"
+                className="falah-cat-products__cancel"
+                onClick={() => setAdding(null)}
+              >
                 {t.cancel}
               </button>
             </>

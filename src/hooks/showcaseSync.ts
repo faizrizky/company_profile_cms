@@ -287,3 +287,60 @@ export async function oneProductPerTab(
   )
   return docs.length ? `Tab ini sudah dipakai produk "${docs[0].title}". Pilih tab lain.` : true
 }
+
+/**
+ * Product published ("Publish changes"): the other products of its category
+ * that wait as drafts are published with it, when complete (they have their
+ * image: a card can't go live without one). Each goes live as its latest
+ * draft, every language; the others stay drafts and nothing else changes.
+ */
+export const publishCategoryDrafts: CollectionAfterChangeHook<Product> = async ({
+  doc,
+  req,
+  context,
+}) => {
+  // `?only=true`: a product published on its own (its row's Publish button).
+  if (context[SYNCING] || doc._status !== 'published' || req.query?.only === 'true') return doc
+  const categoryId = idOf(doc.category)
+  if (!categoryId) return doc
+
+  const { docs } = await inner(req, () =>
+    req.payload.find({
+      collection: 'products',
+      where: { and: [{ category: { equals: categoryId } }, { id: { not_equals: doc.id } }] },
+      pagination: false,
+      depth: 0,
+      draft: true,
+      locale: 'all',
+      overrideAccess: true,
+      req,
+    }),
+  )
+  for (const draft of docs) {
+    if (draft._status === 'published' || !draft.image) continue
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { id, createdAt, updatedAt, _order, ...data } = draft as Product & { _order?: string }
+    try {
+      await inner(req, () =>
+        req.payload.update({
+          collection: 'products',
+          id: draft.id,
+          // locale 'all': texts as { en, id } objects, both languages go live together (typed per language only).
+          data: { ...data, _status: 'published' } as Partial<Product>,
+          locale: 'all' as 'en',
+          depth: 0,
+          overrideAccess: true,
+          req,
+          context: { [SYNCING]: true },
+        }),
+      )
+    } catch (error) {
+      // A draft that doesn't validate (e.g. a missing title in one language) stays a draft.
+      req.payload.logger.warn(
+        { err: error, id: draft.id },
+        'Could not publish a draft of the category',
+      )
+    }
+  }
+  return doc
+}

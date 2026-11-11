@@ -5,7 +5,12 @@ import { contentAccess, contentHooks } from '@/collections/content'
 import { fieldCard } from '@/fields/card'
 import { imageField } from '@/fields/section'
 import { slugField } from '@/fields/slug'
-import { linkProductToTab, oneProductPerTab, syncTabFromProduct } from '@/hooks/showcaseSync'
+import {
+  linkProductToTab,
+  oneProductPerTab,
+  publishCategoryDrafts,
+  syncTabFromProduct,
+} from '@/hooks/showcaseSync'
 import { SOLUTION_PRODUCT_SWITCH, visualEditorViews } from '@/lib/visualViews'
 
 export const Products: CollectionConfig = {
@@ -37,7 +42,7 @@ export const Products: CollectionConfig = {
     return {
       ...hooks,
       beforeChange: [linkProductToTab],
-      afterChange: [syncTabFromProduct, ...(hooks.afterChange ?? [])],
+      afterChange: [syncTabFromProduct, publishCategoryDrafts, ...(hooks.afterChange ?? [])],
     }
   })(),
   fields: [
