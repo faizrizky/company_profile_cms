@@ -8,6 +8,7 @@ import { DefaultEditView as DefaultEditView_3817bf644402e67bfe6577f60ef982de } f
 import { MediaFileCell as MediaFileCell_43b49a85fdeabccf4cc8d1c9210a9a19 } from '../../../components/admin/MediaFileCell'
 import { SolutionProductSwitch as SolutionProductSwitch_440621d953e091efe99ce23335bedd52 } from '../../../components/admin/SolutionProductSwitch'
 import { ShowcaseTabField as ShowcaseTabField_8c6529d0630530b36da464d8eade7335 } from '../../../components/admin/ShowcaseTabField'
+import { CategoryProductsField as CategoryProductsField_de3479aa0e1377c743573fe541f2dc16 } from '../../../components/admin/CategoryProductsField'
 import { PasswordChecklist as PasswordChecklist_04392dd84d621fdceface601f994cac6 } from '../../../components/admin/PasswordChecklist'
 import { TwoFactorStatus as TwoFactorStatus_380291c26ced0491ded072106ac7f617 } from '../../../components/admin/TwoFactorStatus'
 import { TutorialReplay as TutorialReplay_cd73f14902413f3d00ba2e5a93a2d11c } from '../../../components/admin/tutorial/TutorialReplay'
@@ -49,6 +50,7 @@ export const importMap = {
   "/components/admin/MediaFileCell#MediaFileCell": MediaFileCell_43b49a85fdeabccf4cc8d1c9210a9a19,
   "/components/admin/SolutionProductSwitch#SolutionProductSwitch": SolutionProductSwitch_440621d953e091efe99ce23335bedd52,
   "/components/admin/ShowcaseTabField#ShowcaseTabField": ShowcaseTabField_8c6529d0630530b36da464d8eade7335,
+  "/components/admin/CategoryProductsField#CategoryProductsField": CategoryProductsField_de3479aa0e1377c743573fe541f2dc16,
   "/components/admin/PasswordChecklist#PasswordChecklist": PasswordChecklist_04392dd84d621fdceface601f994cac6,
   "/components/admin/TwoFactorStatus#TwoFactorStatus": TwoFactorStatus_380291c26ced0491ded072106ac7f617,
   "/components/admin/tutorial/TutorialReplay#TutorialReplay": TutorialReplay_cd73f14902413f3d00ba2e5a93a2d11c,

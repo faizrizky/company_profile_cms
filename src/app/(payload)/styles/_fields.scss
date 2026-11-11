@@ -533,3 +533,99 @@ input[data-reveal] {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='3.5' y='3.5' width='7' height='7' rx='2.2'/%3E%3Crect x='13.5' y='3.5' width='7' height='7' rx='2.2'/%3E%3Crect x='3.5' y='13.5' width='7' height='7' rx='2.2'/%3E%3Crect x='13.5' y='13.5' width='7' height='7' rx='2.2'/%3E%3C/svg%3E")
     center / contain no-repeat;
 }
+
+/* Product form: the other products of the chosen category with their images. */
+.falah-cat-products {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid rgb(31 122 224 / 0.14);
+}
+
+.falah-cat-products__title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--falah-ink);
+}
+
+.falah-cat-products__help,
+.falah-cat-products__none,
+.falah-cat-products__hint {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--falah-muted);
+}
+
+.falah-cat-products__row {
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  border: 1px solid rgb(31 122 224 / 0.16);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.falah-cat-products__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.falah-cat-products__name {
+  font-weight: 600;
+  color: var(--falah-ink);
+  text-decoration: none;
+}
+
+.falah-cat-products__name:hover {
+  color: #1f7ae0;
+}
+
+.falah-cat-products__status {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #e7f6ee;
+  color: #1c7c4d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.falah-cat-products__status.is-draft {
+  background: #fff3df;
+  color: #a8650a;
+}
+
+.falah-cat-products__hint {
+  margin: 0;
+}
+
+.falah-cat-products__images {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.falah-cat-products__images .field-type {
+  margin-bottom: 0;
+}
+
+.falah-cat-products__publish {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--falah-accent-gradient);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.falah-cat-products__publish:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.falah-cat-products__publish:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}

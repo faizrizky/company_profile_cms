@@ -98,6 +98,12 @@ export const Products: CollectionConfig = {
           imageField('imageMobile', { label: 'Image (mobile)', admin: { width: '50%' } }),
         ],
       },
+      {
+        // The other products of the chosen category and their images (as the Visual editor's tab list).
+        name: 'categoryProducts',
+        type: 'ui',
+        admin: { components: { Field: '/components/admin/CategoryProductsField#CategoryProductsField' } },
+      },
     ]),
     {
       name: 'layout',

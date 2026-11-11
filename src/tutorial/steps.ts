@@ -1466,8 +1466,16 @@ export const DEFAULT_TUTORIAL_STEPS: TutorialStep[] = [
     target: '#field-collapsible-_index-3',
     titleEn: 'Product images',
     titleId: 'Gambar produk',
-    bodyEn: lines('- Image: the card image', '- Image (mobile): optional, cropped for phones (empty = the same image)'),
-    bodyId: lines('- Gambar: gambar kartu', '- Gambar (HP): opsional, dipotong khusus untuk HP (kosong = gambar yang sama)'),
+    bodyEn: lines(
+      '- Image: the card image',
+      '- Image (mobile): optional, cropped for phones (empty = the same image)',
+      '- Below: the other products of the chosen category with their images. A change is saved at once as a draft of that product; a complete draft has its own Publish button',
+    ),
+    bodyId: lines(
+      '- Gambar: gambar kartu',
+      '- Gambar (HP): opsional, dipotong khusus untuk HP (kosong = gambar yang sama)',
+      '- Di bawahnya: produk lain di kategori terpilih beserta gambarnya. Perubahan langsung tersimpan sebagai draf produk itu; draf yang lengkap punya tombol Terbitkan sendiri',
+    ),
   }),
   step({
     id: 'product-layout',
