@@ -4,7 +4,13 @@ import type { Condition, Field, GroupField, UploadField } from 'payload'
 /** Plain text, or one text per admin language ({ en, id }). */
 export type LocalizedText = string | Record<string, string>
 
-export type AdminOverrides = { description?: LocalizedText; condition?: Condition; width?: string }
+export type AdminOverrides = {
+  description?: LocalizedText
+  condition?: Condition
+  width?: string
+  /** Not shown in the form; its value still saves with it. */
+  hidden?: boolean
+}
 
 /** An image from the media library (videos and PDFs can't be picked). */
 export const imageField = (

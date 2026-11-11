@@ -536,9 +536,7 @@ input[data-reveal] {
 
 /* Product form: the other products of the chosen category with their images. */
 .falah-cat-products {
-  margin-top: 28px;
-  padding-top: 20px;
-  border-top: 1px solid rgb(31 122 224 / 0.14);
+  margin-top: 4px;
 }
 
 .falah-cat-products__help,
@@ -587,10 +585,6 @@ input[data-reveal] {
 .falah-cat-products__status.is-self {
   background: #e8f1fd;
   color: #1f5fbf;
-}
-
-.falah-cat-products__head--self {
-  margin-bottom: 8px;
 }
 
 .falah-cat-products__status.is-draft {

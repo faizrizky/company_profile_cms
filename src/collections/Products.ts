@@ -90,29 +90,18 @@ export const Products: CollectionConfig = {
       },
     ]),
     slugField(),
-    // This product's own images first, then the category's other products (see CategoryProductsField).
+    // One list of the chosen category's products with their images, this product
+    // among them (see CategoryProductsField). This product's own image fields are
+    // hidden here: their values still save with the form, the list shows them.
     fieldCard({ en: 'Products in this category', id: 'Produk di kategori ini' }, [
-      {
-        name: 'thisProduct',
-        type: 'ui',
-        admin: {
-          components: {
-            Field: {
-              path: '/components/admin/CategoryProductsField#CategoryProductsField',
-              clientProps: { part: 'self' },
-            },
-          },
-        },
-      },
       {
         type: 'row',
         fields: [
-          imageField('image', { required: true, admin: { width: '50%' } }),
-          imageField('imageMobile', { label: 'Image (mobile)', admin: { width: '50%' } }),
+          imageField('image', { required: true, admin: { hidden: true } }),
+          imageField('imageMobile', { label: 'Image (mobile)', admin: { hidden: true } }),
         ],
       },
       {
-        // The other products of the chosen category and their images (as the Visual editor's tab list).
         name: 'categoryProducts',
         type: 'ui',
         admin: {
