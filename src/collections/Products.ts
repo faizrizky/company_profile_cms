@@ -90,7 +90,20 @@ export const Products: CollectionConfig = {
       },
     ]),
     slugField(),
-    fieldCard({ en: 'Images', id: 'Gambar' }, [
+    // This product's own images first, then the category's other products (see CategoryProductsField).
+    fieldCard({ en: 'Products in this category', id: 'Produk di kategori ini' }, [
+      {
+        name: 'thisProduct',
+        type: 'ui',
+        admin: {
+          components: {
+            Field: {
+              path: '/components/admin/CategoryProductsField#CategoryProductsField',
+              clientProps: { part: 'self' },
+            },
+          },
+        },
+      },
       {
         type: 'row',
         fields: [
@@ -102,7 +115,9 @@ export const Products: CollectionConfig = {
         // The other products of the chosen category and their images (as the Visual editor's tab list).
         name: 'categoryProducts',
         type: 'ui',
-        admin: { components: { Field: '/components/admin/CategoryProductsField#CategoryProductsField' } },
+        admin: {
+          components: { Field: '/components/admin/CategoryProductsField#CategoryProductsField' },
+        },
       },
     ]),
     {

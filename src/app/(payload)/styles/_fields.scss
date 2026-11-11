@@ -541,13 +541,6 @@ input[data-reveal] {
   border-top: 1px solid rgb(31 122 224 / 0.14);
 }
 
-.falah-cat-products__title {
-  margin: 0 0 4px;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--falah-ink);
-}
-
 .falah-cat-products__help,
 .falah-cat-products__none,
 .falah-cat-products__hint {
@@ -589,6 +582,15 @@ input[data-reveal] {
   color: #1c7c4d;
   font-size: 12px;
   font-weight: 600;
+}
+
+.falah-cat-products__status.is-self {
+  background: #e8f1fd;
+  color: #1f5fbf;
+}
+
+.falah-cat-products__head--self {
+  margin-bottom: 8px;
 }
 
 .falah-cat-products__status.is-draft {

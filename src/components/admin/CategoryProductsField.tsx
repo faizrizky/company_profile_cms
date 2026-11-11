@@ -29,8 +29,8 @@ type Field = 'image' | 'imageMobile'
 
 const TEXT = {
   en: {
-    title: 'Products in this category',
-    help: 'Their images, as the cards of this category show them. Changes are saved at once as drafts of those products.',
+    thisProduct: 'This product',
+    help: 'The other products of this category and their images, as its cards show them. Changes are saved at once as drafts of those products.',
     none: 'No other product in this category yet.',
     image: 'Image',
     imageMobile: 'Image (mobile)',
@@ -43,8 +43,8 @@ const TEXT = {
     failed: 'Could not save',
   },
   id: {
-    title: 'Produk di kategori ini',
-    help: 'Gambar mereka, seperti yang tampil di kartu kategori ini. Perubahan langsung tersimpan sebagai draf produk itu.',
+    thisProduct: 'Produk ini',
+    help: 'Produk lain di kategori ini beserta gambarnya, seperti yang tampil di kartunya. Perubahan langsung tersimpan sebagai draf produk itu.',
     none: 'Belum ada produk lain di kategori ini.',
     image: 'Gambar',
     imageMobile: 'Gambar (HP)',
@@ -71,13 +71,16 @@ const picked = (value: unknown): number | null => {
 }
 
 /**
- * Product form: once a category is chosen, the other products of that category
- * with their images, as the Visual editor's tab list shows them. An image
+ * Product form, "Products in this category" card. `part="self"`: the heading of
+ * this product (its image fields, the form's own, follow it). Otherwise, once a
+ * category is chosen, the other products of that category with their images, as
+ * the Visual editor's tab list shows them. An image
  * picked here is saved at once to that product as a draft (like the form's own
  * autosave); a complete draft can be published from its row.
  */
-export function CategoryProductsField() {
+export function CategoryProductsField({ part = 'others' }: { part?: 'self' | 'others' }) {
   const t = useAdminText(TEXT)
+  const title = useFormFields(([fields]) => fields?.title?.value) as string | null | undefined
   const { config } = useConfig()
   const locale = useLocale()
   const { id: selfId } = useDocumentInfo()
@@ -153,6 +156,16 @@ export function CategoryProductsField() {
   // Stable identity: the picker reloads its list whenever this changes.
   const filterOptions = useMemo(() => ({ media: { mimeType: { contains: 'image/' } } }), [])
 
+  // The product's own heading, above its image fields (the form's own, below).
+  if (part === 'self') {
+    return (
+      <div className="falah-cat-products__head falah-cat-products__head--self">
+        <span className="falah-cat-products__name">{title || '…'}</span>
+        <span className="falah-cat-products__status is-self">{t.thisProduct}</span>
+      </div>
+    )
+  }
+
   if (!categoryId) return null
 
   // The form's own image field (the file card, "Create New", "Choose from existing").
@@ -174,7 +187,6 @@ export function CategoryProductsField() {
 
   return (
     <div className="falah-cat-products field-type">
-      <h4 className="falah-cat-products__title">{t.title}</h4>
       <p className="falah-cat-products__help">{t.help}</p>
       {rows && rows.length === 0 && <p className="falah-cat-products__none">{t.none}</p>}
       {rows?.map((row) => {
