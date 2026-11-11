@@ -3,13 +3,16 @@
 import {
   toast,
   UploadInput,
+  useAllFormFields,
   useConfig,
   useDocumentInfo,
   useField,
+  useForm,
   useFormFields,
+  useFormModified,
   useLocale,
 } from '@payloadcms/ui'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { useAdminText } from './useAdminText'
 
@@ -91,7 +94,7 @@ export function CategoryProductsField() {
   const t = useAdminText(TEXT)
   const { config } = useConfig()
   const locale = useLocale()
-  const { id: selfId } = useDocumentInfo()
+  const { id: selfId, lastUpdateTime } = useDocumentInfo()
   const title = useFormFields(([fields]) => fields?.title?.value) as string | null | undefined
   const category = useFormFields(([fields]) => fields?.category?.value) as
     number | string | { id: number | string } | null | undefined
@@ -129,7 +132,7 @@ export function CategoryProductsField() {
     return () => {
       active = false
     }
-  }, [api, categoryId, key, locale.code])
+  }, [api, categoryId, key, locale.code, lastUpdateTime])
 
   /** Saves one change to another product (a draft, or published) and updates its row. */
   const save = useCallback(
@@ -228,6 +231,27 @@ export function CategoryProductsField() {
   const selfRow: Row = { id: selfId as number | undefined }
   const rows: Row[] =
     fetched && fetched.some((row) => row.id === selfId) ? fetched : [selfRow, ...(fetched ?? [])]
+
+  // "Publish changes" stays on while another product of the category waits as a
+  // complete draft (it publishes them), and goes off again once none does.
+  const pending = (fetched ?? []).some(
+    (row) => row.id !== selfId && row._status !== 'published' && mediaId(row.image) !== undefined,
+  )
+  const { setModified } = useForm()
+  const modified = useFormModified()
+  const [fields] = useAllFormFields()
+  const values = JSON.stringify(Object.entries(fields).map(([name, field]) => [name, field.value]))
+  const forced = useRef<string | null>(null)
+  useEffect(() => {
+    if (pending && !modified) {
+      forced.current = values
+      setModified(true)
+    } else if (!pending && forced.current !== null && modified) {
+      // Only what we switched on: nothing in the form was edited since.
+      if (forced.current === values) setModified(false)
+      forced.current = null
+    }
+  }, [pending, modified, values, setModified])
 
   const picture = (row: Row, field: Field, self: boolean) => (
     <UploadInput
