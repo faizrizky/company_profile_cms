@@ -711,34 +711,14 @@ export const DEFAULT_TUTORIAL_STEPS: TutorialStep[] = [
     bodyId: lines('- Header: label kecil, judul, dan pengantar', '- Latar belakang: di belakang section'),
   }),
   step({
-    id: 'form-highlights-featured',
-    route: HOME_FORM,
-    clickFirst: inSection(3),
-    target: sectionField(3, 'featured'),
-    titleEn: 'Solution highlights: featured card',
-    titleId: 'Sorotan solusi: kartu utama',
-    bodyEn: lines(
-      'The large card:',
-      '- Image, title and description',
-      '- Tags label and tags: shown on hover',
-      '- Button: label and link',
-    ),
-    bodyId: lines(
-      'Kartu besar:',
-      '- Gambar, judul, dan deskripsi',
-      '- Label tag dan tag: tampil saat di-hover',
-      '- Tombol: label dan link',
-    ),
-  }),
-  step({
     id: 'form-highlights-items',
     route: HOME_FORM,
     clickFirst: inSection(3),
     target: sectionField(3, 'items'),
-    titleEn: 'Solution highlights: other cards',
-    titleId: 'Sorotan solusi: kartu lainnya',
-    bodyEn: 'Up to 7 smaller cards next to the featured one, each with an image, a title, a text and tags. Drag them to reorder.',
-    bodyId: 'Maks. 7 kartu lebih kecil di samping kartu utama, masing-masing dengan gambar, judul, teks, dan tag. Seret untuk mengubah urutan.',
+    titleEn: 'Solution highlights: cards',
+    titleId: 'Sorotan solusi: kartu',
+    bodyEn: 'Up to 8 cards, each with an image, a title, a text, tags and a link. The first card is the big one. Drag them to reorder.',
+    bodyId: 'Maks. 8 kartu, masing-masing dengan gambar, judul, teks, tag, dan link. Kartu pertama berukuran besar. Seret untuk mengubah urutan.',
   }),
 
   // Expertise + stats

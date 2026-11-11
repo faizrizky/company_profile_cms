@@ -327,18 +327,19 @@ export const homeLayout = async (media: MediaRef, allCertifications: number[]): 
         'From immersive simulation to command center, Falah delivers integrated technologies that improve operational performance.',
     },
     background: await media('/home/b9b70d4fc025e8a7a993bb8443a97e3de9688b6f.webp'),
-    featured: {
-      image: await media(
-        '/home/11741bf42ede88699c0d4a8887fb08c6bc410913.webp',
-        'Virtual Training Suite',
-      ),
-      title: 'Virtual Training Suite',
-      description: 'Technology-enhanced learning environments for modern educational institutions.',
-      tagsLabel: 'Recommended For',
-      tags: ['VR Training', 'Mission Readiness', 'Operational Simulation'],
-      button: { label: 'Explore Our Solutions', href: '/solution' },
-    },
+    tagsLabel: 'Recommended For',
+    buttonLabel: 'Explore Our Solutions',
     items: [
+      {
+        image: await media(
+          '/home/11741bf42ede88699c0d4a8887fb08c6bc410913.webp',
+          'Virtual Training Suite',
+        ),
+        title: 'Virtual Training Suite',
+        description: 'Technology-enhanced learning environments for modern educational institutions.',
+        tags: ['VR Training', 'Mission Readiness', 'Operational Simulation'],
+        href: '/solution',
+      },
       {
         image: await media(
           '/home/ad08db80f2a754576b36c904e844bb37fb2dffba.webp',

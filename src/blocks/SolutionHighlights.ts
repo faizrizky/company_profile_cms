@@ -1,6 +1,6 @@
 import type { Block } from 'payload'
 
-import { hrefField, linkFields } from '@/fields/link'
+import { hrefField } from '@/fields/link'
 import { backgroundFields, imageField, sectionHeaderField } from '@/fields/section'
 
 export const SolutionHighlightsBlock: Block = {
@@ -10,23 +10,13 @@ export const SolutionHighlightsBlock: Block = {
   fields: [
     sectionHeaderField(),
     ...backgroundFields(),
-    {
-      name: 'featured',
-      type: 'group',
-      fields: [
-        imageField('image', { required: true }),
-        { name: 'title', type: 'text', required: true, maxLength: 120 },
-        { name: 'description', type: 'textarea', maxLength: 300 },
-        { name: 'tagsLabel', type: 'text', defaultValue: 'Recommended For', maxLength: 60 },
-        { name: 'tags', type: 'text', hasMany: true, maxRows: 6 },
-        { name: 'button', type: 'group', fields: linkFields() },
-      ],
-    },
+    { name: 'tagsLabel', type: 'text', defaultValue: 'Recommended For', maxLength: 60 },
+    { name: 'buttonLabel', type: 'text', maxLength: 60 },
     {
       name: 'items',
       type: 'array',
-      // Figma: the featured card spans two columns, then up to 7 cards (3 rows of 3).
-      maxRows: 7,
+      // Figma: the first card is the big one (two columns), then up to 7 more (3 rows of 3).
+      maxRows: 8,
       fields: [
         imageField('image', { required: true }),
         { name: 'title', type: 'text', required: true, maxLength: 120 },
@@ -48,8 +38,8 @@ export const SolutionHighlightsBlock: Block = {
           maxRows: 6,
           admin: {
             description: {
-              en: 'Shown on hover under the featured card’s tags label.',
-              id: 'Tampil saat hover, di bawah label tag kartu utama.',
+              en: 'Shown on hover under the tags label.',
+              id: 'Tampil saat hover, di bawah label tag.',
             },
           },
         },

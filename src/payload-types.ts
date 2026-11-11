@@ -392,20 +392,8 @@ export interface SolutionHighlightsBlock {
     description?: string | null;
   };
   background?: (number | null) | Media;
-  featured: {
-    image: number | Media;
-    title: string;
-    description?: string | null;
-    tagsLabel?: string | null;
-    tags?: string[] | null;
-    button: {
-      label: string;
-      /**
-       * Pick a page, or "Other" for your own URL (/contact, #faq, https://…).
-       */
-      href: string;
-    };
-  };
+  tagsLabel?: string | null;
+  buttonLabel?: string | null;
   items?:
     | {
         image: number | Media;
@@ -415,7 +403,7 @@ export interface SolutionHighlightsBlock {
          */
         description?: string | null;
         /**
-         * Shown on hover under the featured card’s tags label.
+         * Shown on hover under the tags label.
          */
         tags?: string[] | null;
         /**
@@ -1453,21 +1441,8 @@ export interface SolutionHighlightsBlockSelect<T extends boolean = true> {
         description?: T;
       };
   background?: T;
-  featured?:
-    | T
-    | {
-        image?: T;
-        title?: T;
-        description?: T;
-        tagsLabel?: T;
-        tags?: T;
-        button?:
-          | T
-          | {
-              label?: T;
-              href?: T;
-            };
-      };
+  tagsLabel?: T;
+  buttonLabel?: T;
   items?:
     | T
     | {
