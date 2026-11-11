@@ -10,32 +10,37 @@ import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-postgres'
  * down() restores the columns only: the featured card's data stays an item.
  */
 const SETS = [
-  { block: 'pages_blocks_solution_highlights', texts: 'pages_texts', varchar: true },
-  { block: '_pages_v_blocks_solution_highlights', texts: '_pages_v_texts', varchar: false },
+  { block: 'pages_blocks_solution_highlights', texts: 'pages_texts', path: 'layout', varchar: true },
+  {
+    block: '_pages_v_blocks_solution_highlights',
+    texts: '_pages_v_texts',
+    path: 'version.layout',
+    varchar: false,
+  },
 ] as const
 
 async function featuredToFirstItem(db: MigrateUpArgs['db']) {
-  for (const { block, texts, varchar } of SETS) {
+  for (const { block, texts, path, varchar } of SETS) {
     const items = `${block}_items`
     const tmp = `tmp_${block}_move`
     await db.execute(sql.raw(`
       CREATE TEMP TABLE "${tmp}" AS
         SELECT b.id, b._parent_id AS page_id, b._order - 1 AS idx
         FROM "${block}" b
-        WHERE b._path = 'layout' AND (b.featured_image_id IS NOT NULL OR EXISTS (
+        WHERE b._path = '${path}' AND (b.featured_image_id IS NOT NULL OR EXISTS (
           SELECT 1 FROM "${block}_locales" l WHERE l._parent_id = b.id AND coalesce(l.featured_title, '') <> ''));
 
       UPDATE "${items}" i SET _order = _order + 1 WHERE i._parent_id IN (SELECT id FROM "${tmp}");
 
       UPDATE "${texts}" t
-        SET path = regexp_replace(t.path, '\.items\.[0-9]+\.tags$', '') || '.items.' ||
-          ((regexp_match(t.path, '\.items\.([0-9]+)\.tags$'))[1]::int + 1) || '.tags'
+        SET path = regexp_replace(t.path, '\\.items\\.[0-9]+\\.tags$', '') || '.items.' ||
+          ((regexp_match(t.path, '\\.items\\.([0-9]+)\\.tags$'))[1]::int + 1) || '.tags'
         FROM "${tmp}" m
-        WHERE m.page_id = t.parent_id AND t.path ~ ('^layout\.' || m.idx || '\.items\.[0-9]+\.tags$');
+        WHERE m.page_id = t.parent_id AND t.path ~ ('^${path}\\.' || m.idx || '\\.items\\.[0-9]+\\.tags$');
 
-      UPDATE "${texts}" t SET path = 'layout.' || m.idx || '.items.0.tags'
+      UPDATE "${texts}" t SET path = '${path}.' || m.idx || '.items.0.tags'
         FROM "${tmp}" m
-        WHERE m.page_id = t.parent_id AND t.path = 'layout.' || m.idx || '.featured.tags';
+        WHERE m.page_id = t.parent_id AND t.path = '${path}.' || m.idx || '.featured.tags';
 
       INSERT INTO "${items}" (_order, _parent_id, ${varchar ? 'id, ' : ''}image_id, href)
         SELECT 1, b.id, ${varchar ? "substr(md5(random()::text || b.id::text), 1, 24), " : ''}b.featured_image_id, b.featured_button_href
