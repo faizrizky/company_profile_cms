@@ -88,7 +88,16 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     // This app only serves the CMS; the public site lives in the frontend repo.
-    return [{ source: '/', destination: '/admin', permanent: false }]
+    return [
+      { source: '/', destination: '/admin', permanent: false },
+      // "Solution & Product" is the categories list; the products' own list (the
+      // breadcrumb of a product leads there) isn't a page of its own any more.
+      {
+        source: '/admin/collections/products',
+        destination: '/admin/collections/solution-categories',
+        permanent: false,
+      },
+    ]
   },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
