@@ -283,20 +283,27 @@
 /* Status / Last modified / Created: soft glass pills. */
 .doc-controls__meta {
   gap: 8px;
-  /* A pill is never squeezed down to its icon: when the row is short they wrap. */
-  flex-wrap: wrap;
-  row-gap: 4px;
+  /* The pills stay in one row, whole; the buttons go on a row of their own when both don't fit. */
+  flex-wrap: nowrap;
 }
 
 .doc-controls__content {
+  flex: none;
   overflow: visible;
 }
 
 .doc-controls__wrapper {
+  flex-wrap: wrap;
   align-items: center;
+  gap: 8px 12px;
   height: auto;
   min-height: var(--doc-controls-height);
   padding-block: 8px;
+}
+
+.doc-controls__controls-wrapper {
+  /* On its own row the buttons start under the first pill, not off to the right. */
+  margin-left: 0;
 }
 
 .doc-controls__meta > li {
@@ -304,7 +311,7 @@
   align-items: center;
   gap: 6px;
   height: 34px;
-  padding: 0 14px;
+  padding: 0 12px;
   border: 1px solid rgb(255 255 255 / 0.9);
   border-radius: 999px;
   background: rgb(255 255 255 / 0.65);
